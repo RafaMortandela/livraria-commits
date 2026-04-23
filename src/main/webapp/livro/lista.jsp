@@ -2,11 +2,15 @@
          pageEncoding="UTF-8"%>
 <%@ page isELIgnored="false"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt"%>
 <html>
 <head>
     <title>Livraria Virtual</title>
 </head>
 <body>
+// padronização brasileira
+<fmt:setLocale value="pt_BR" />
 <div align="center">
     <h1>Gerenciamento de Livros</h1>
     <h2>
@@ -34,7 +38,10 @@
                 <td>${livro.editora.nome}</td>
                 <td>${livro.autor}</td>
                 <td>${livro.ano}</td>
-                <td>${livro.preco}</td>
+
+                // formatação para padronização brasileira
+                <td><fmt:formatNumber value="${livro.preco}" type="currency" /></td>
+
                 <td><a href="/${requestScope.contextPath}/livros/edicao?id=${livro.id}">Edição</a>
                     &nbsp;&nbsp;&nbsp;&nbsp; <a
                             href="/${requestScope.contextPath}/livros/remocao?id=${livro.id}"
